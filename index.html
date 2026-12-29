@@ -140,7 +140,7 @@
         }
 
         .hero-sub {
-            max-width: 520px;
+            max-width: 560px;
             color: var(--muted);
             font-size: 15px;
             margin-bottom: 28px;
@@ -306,7 +306,7 @@
 
         @media (min-width: 700px) {
             .now-card {
-                grid-template-columns: 1.2fr 1fr;
+                grid-template-columns: 1.25fr 1fr;
             }
         }
 
@@ -364,16 +364,25 @@
         }
 
         .preview-body {
-            padding: 36px 20px;
-            text-align: center;
-            font-family: var(--px);
-            font-size: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 170px;
         }
 
-        .px-green {
+        .preview-body svg {
+            width: 100%;
+            max-width: 220px;
+            height: 110px;
+        }
+
+        .preview-caption {
+            font-family: var(--px);
+            font-size: 8px;
             color: var(--green);
-            display: block;
-            margin-bottom: 8px;
         }
 
         .now-banner {
@@ -411,6 +420,8 @@
         .level-card {
             background: var(--card);
             border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
             transition: border-color 0.2s, transform 0.2s;
         }
 
@@ -420,34 +431,50 @@
         }
 
         .level-thumb {
-            height: 130px;
+            height: 140px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: var(--px);
-            font-size: 11px;
-            letter-spacing: 0.05em;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .t-blue { background: linear-gradient(135deg, #0f172a, #1d4ed8); }
-        .t-dark { background: linear-gradient(135deg, #111827, #334155); }
-        .t-purple { background: linear-gradient(135deg, #1e1b4b, #6d28d9); }
-        .t-cyan { background: linear-gradient(135deg, #083344, #0891b2); }
-        .t-red { background: linear-gradient(135deg, #450a0a, #be123c); }
-        .t-green { background: linear-gradient(135deg, #052e16, #047857); }
+        .level-thumb svg {
+            width: 100%;
+            height: 100%;
+            max-width: 180px;
+        }
+
+        .t-blue { background: linear-gradient(135deg, #0b1224, #172554); }
+        .t-dark { background: linear-gradient(135deg, #090b10, #1f2937); }
+        .t-purple { background: linear-gradient(135deg, #130f26, #3b0764); }
+        .t-cyan { background: linear-gradient(135deg, #05202b, #0e7490); }
+        .t-red { background: linear-gradient(135deg, #2b090e, #881337); }
+        .t-green { background: linear-gradient(135deg, #041d10, #065f46); }
 
         .level-meta {
-            padding: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
         }
 
         .level-meta h3 {
             font-size: 15px;
-            margin-bottom: 2px;
+            color: var(--text);
         }
 
-        .level-meta p {
-            font-size: 12px;
+        .level-stack {
+            font-family: var(--px);
+            font-size: 7px;
+            color: var(--cyan);
+        }
+
+        .level-desc {
+            font-size: 12.5px;
             color: var(--muted);
+            line-height: 1.5;
         }
 
         .quest-grid {
@@ -472,19 +499,30 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: var(--px);
-            font-size: 12px;
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+            background: #0b0f19;
         }
 
-        .q-1 { background: linear-gradient(135deg, #064e3b, #0284c7); }
-        .q-2 { background: linear-gradient(135deg, #4c0519, #ea580c); }
-        .q-3 { background: #050505; border-bottom: 1px solid var(--border); }
-        .q-4 { background: #050505; border-bottom: 1px solid var(--border); }
+        .quest-thumb svg {
+            width: 100%;
+            height: 100%;
+            max-width: 180px;
+        }
 
-        .quest-card h3 {
-            padding: 14px;
+        .quest-info {
+            padding: 16px;
+        }
+
+        .quest-info h3 {
             font-family: var(--px);
             font-size: 9px;
+            margin-bottom: 8px;
+        }
+
+        .quest-info p {
+            font-size: 12.5px;
+            color: var(--muted);
         }
 
         .skills-box {
@@ -519,7 +557,7 @@
 
         .story-card p {
             color: #cbd5e1;
-            max-width: 600px;
+            max-width: 640px;
             font-size: 14.5px;
         }
 
@@ -600,7 +638,7 @@
         <nav class="nav">
             <a href="#now-running">NOW</a>
             <a href="#levels">LEVELS</a>
-            <a href="#quests">QUESTS</a>
+            <a href="#tracks">TECH</a>
             <a href="#story">STORY</a>
         </nav>
     </header>
@@ -624,8 +662,8 @@
                     <img src="Screenshot 2026-06-06 130139.png" alt="Faizaan">
                 </div>
                 <div class="about-text">
-                    <p>I build websites, wire up displays, design custom PCBs in KiCad 10, and prototype parts on a Bambu Lab A1. When I'm not coding or soldering, I'm on FlightGear, taking plane photos, playing table tennis, or grinding Minecraft PvP as DuneSpear.</p>
-                    <p class="muted">Long-term goal: fly for the Indian Air Force.</p>
+                    <p>I build full-stack web tools, wire up SPI displays, design multi-layer PCBs in KiCad 10, prototype games in Godot, and 3D print custom hardware enclosures on a Bambu Lab A1.</p>
+                    <p class="muted">Zirakpur, India · Class 8 · Long-term goal: Indian Air Force pilot.</p>
                 </div>
             </div>
         </section>
@@ -640,9 +678,9 @@
             </div>
             <div class="now-card">
                 <div class="now-info">
-                    <div class="now-label" id="now-label">FEATURED BUILD · 2026</div>
+                    <div class="now-label" id="now-label">FEATURED BUILD · AUG 2026</div>
                     <h3 id="now-title">BOOKSHARE</h3>
-                    <p id="now-desc">Community book-sharing web platform built for a local competition in Zirakpur so readers nearby can list and swap books easily.</p>
+                    <p id="now-desc">Community book-sharing web platform built for a local competition in Zirakpur so readers nearby can list, discover, and swap books through a fast, mobile-ready UI.</p>
                     <div class="tags" id="now-tags">
                         <span>HTML</span>
                         <span>CSS</span>
@@ -653,15 +691,15 @@
                     <div class="preview-screen">
                         <div class="preview-bar"><i></i><i></i><i></i></div>
                         <div class="preview-body">
-                            <span class="px-green" id="preview-kicker">ZIRAKPUR</span>
-                            <p id="preview-text">LOCAL BOOK EXCHANGE</p>
+                            <div id="now-svg"></div>
+                            <span class="preview-caption" id="preview-kicker">ZIRAKPUR · LOCAL EXCHANGE</span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="now-banner">
-                <span>FROM 8-BIT ONWARDS</span>
-                <a href="#levels" class="btn-red">PLAY</a>
+                <span>SYSTEM: ONLINE</span>
+                <a href="#levels" class="btn-red">INSPECT ALL</a>
             </div>
         </section>
 
@@ -669,68 +707,154 @@
             <h2 class="sec-title"><span class="dot green"></span> LEVEL SELECT</h2>
             <div class="level-grid">
                 <article class="level-card">
-                    <div class="level-thumb t-blue">BOOKSHARE</div>
+                    <div class="level-thumb t-blue">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#38bdf8" stroke-width="2">
+                            <rect x="28" y="20" width="44" height="60" rx="3" fill="#0f172a"/>
+                            <line x1="36" y1="34" x2="64" y2="34"/>
+                            <line x1="36" y1="44" x2="60" y2="44"/>
+                            <line x1="36" y1="54" x2="54" y2="54"/>
+                            <rect x="108" y="20" width="44" height="60" rx="3" fill="#0f172a" stroke="#34d399"/>
+                            <line x1="116" y1="34" x2="144" y2="34" stroke="#34d399"/>
+                            <line x1="116" y1="44" x2="140" y2="44" stroke="#34d399"/>
+                            <path d="M76 42 H104 M98 36 L104 42 L98 48" stroke="#facc15"/>
+                            <path d="M104 58 H76 M82 52 L76 58 L82 64" stroke="#34d399"/>
+                        </svg>
+                    </div>
                     <div class="level-meta">
                         <h3>BookShare</h3>
-                        <p>Web · Aug 2026</p>
+                        <div class="level-stack">HTML · CSS · JS · AUG 2026</div>
+                        <p class="level-desc">Community book-sharing web app for Zirakpur readers featuring listing cards, discovery flow, and responsive mobile-first layout.</p>
                     </div>
                 </article>
+
                 <article class="level-card">
-                    <div class="level-thumb t-dark">AETHER PRO</div>
+                    <div class="level-thumb t-dark">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#e2e8f0" stroke-width="2">
+                            <rect x="66" y="10" width="48" height="80" rx="8" fill="#111827"/>
+                            <rect x="81" y="16" width="18" height="5" rx="2.5" fill="#000" stroke="#38bdf8" stroke-width="1"/>
+                            <circle cx="90" cy="52" r="16" stroke="#34d399" stroke-dasharray="4 3"/>
+                            <circle cx="90" cy="52" r="7" stroke="#e2e8f0"/>
+                            <line x1="30" y1="35" x2="60" y2="35" stroke="#475569"/>
+                            <line x1="120" y1="65" x2="150" y2="65" stroke="#475569"/>
+                            <text x="20" y="30" fill="#34d399" font-size="7" stroke="none" font-family="monospace">0.5x</text>
+                            <text x="142" y="60" fill="#facc15" font-size="7" stroke="none" font-family="monospace">5x</text>
+                        </svg>
+                    </div>
                     <div class="level-meta">
                         <h3>Aether Pro Landing Page</h3>
-                        <p>CSS 3D · JS</p>
+                        <div class="level-stack">CSS 3D · JS · UI SYSTEM</div>
+                        <p class="level-desc">Apple-style dark titanium phone showcase with 3D-tilting hardware, expandable Dynamic Island, 4-finish switcher, 0.5x–5x camera simulator, and configurator modal.</p>
                     </div>
                 </article>
+
                 <article class="level-card">
-                    <div class="level-thumb t-purple">USB HUB PCB</div>
+                    <div class="level-thumb t-purple">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#a78bfa" stroke-width="2">
+                            <rect x="24" y="18" width="132" height="64" rx="4" fill="#0f0a1f"/>
+                            <rect x="74" y="34" width="32" height="32" fill="#1e1b4b" stroke="#34d399"/>
+                            <path d="M24 38 H54 L64 46 H74" stroke="#facc15"/>
+                            <path d="M24 46 H50 L60 54 H74" stroke="#facc15"/>
+                            <path d="M106 42 H130 L140 32 H156" stroke="#22d3ee"/>
+                            <path d="M106 50 H134 L144 58 H156" stroke="#22d3ee"/>
+                            <path d="M106 58 H126 L136 70 H156" stroke="#f43f5e"/>
+                            <circle cx="32" cy="26" r="2.5" fill="#facc15" stroke="none"/>
+                            <circle cx="148" cy="26" r="2.5" fill="#facc15" stroke="none"/>
+                            <circle cx="32" cy="74" r="2.5" fill="#facc15" stroke="none"/>
+                            <circle cx="148" cy="74" r="2.5" fill="#facc15" stroke="none"/>
+                        </svg>
+                    </div>
                     <div class="level-meta">
                         <h3>Custom USB Hub PCB</h3>
-                        <p>KiCad 10 · Hardware</p>
+                        <div class="level-stack">KICAD 10 · EDA · PCB</div>
+                        <p class="level-desc">Multi-layer schematic and board layout with differential pair USB routing, power distribution nets, width-matched impedance traces, and custom footprints.</p>
                     </div>
                 </article>
+
                 <article class="level-card">
-                    <div class="level-thumb t-cyan">1.28" LCD</div>
+                    <div class="level-thumb t-cyan">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#22d3ee" stroke-width="2">
+                            <circle cx="90" cy="50" r="34" fill="#04151f"/>
+                            <circle cx="90" cy="50" r="26" stroke="#34d399" stroke-width="1.5"/>
+                            <path d="M90 50 L108 36" stroke="#f43f5e" stroke-width="2.5"/>
+                            <circle cx="90" cy="50" r="3" fill="#fff" stroke="none"/>
+                            <path d="M24 35 H56 M24 45 H52 M24 55 H52 M24 65 H56" stroke="#facc15" stroke-width="1.5"/>
+                            <text x="130" y="53" fill="#22d3ee" font-size="8" stroke="none" font-family="monospace">SPI</text>
+                        </svg>
+                    </div>
                     <div class="level-meta">
-                        <h3>Waveshare Round LCD</h3>
-                        <p>GC9A01 · SPI</p>
+                        <h3>Waveshare 1.28" Round LCD</h3>
+                        <div class="level-stack">GC9A01 · SPI · FIRMWARE</div>
+                        <p class="level-desc">12-hour hardware build interfacing a circular GC9A01 panel via low-latency SPI with custom IO pin definitions and a microcontroller render loop.</p>
                     </div>
                 </article>
+
                 <article class="level-card">
-                    <div class="level-thumb t-red">TRAVEL 2026</div>
+                    <div class="level-thumb t-red">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#f43f5e" stroke-width="2">
+                            <rect x="24" y="14" width="132" height="72" rx="3" fill="#0a0a0f" stroke="#334155"/>
+                            <path d="M36 70 Q68 24 100 54 T144 30" stroke="#22d3ee" stroke-width="2.5"/>
+                            <circle cx="36" cy="70" r="4" fill="#34d399" stroke="none"/>
+                            <circle cx="100" cy="54" r="3" fill="#facc15" stroke="none"/>
+                            <circle cx="144" cy="30" r="4.5" fill="#fff" stroke="#f43f5e"/>
+                            <text x="34" y="28" fill="#e2e8f0" font-size="7" stroke="none" font-family="monospace">+KM LIVE</text>
+                        </svg>
+                    </div>
                     <div class="level-meta">
                         <h3>Travel Timeline 2026</h3>
-                        <p>1080x1920 · GPS Data</p>
+                        <div class="level-stack">GPS DATA · 1080×1920 · 30 FPS</div>
+                        <p class="level-desc">Vertical map animation plotting trips over 75 km round-trip from cleaned Google Maps Timeline data, hiding routes under 5 km with live +km camera tracking.</p>
                     </div>
                 </article>
+
                 <article class="level-card">
-                    <div class="level-thumb t-green">GODOT</div>
+                    <div class="level-thumb t-green">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#34d399" stroke-width="2">
+                            <polygon points="90,14 134,38 134,72 90,90 46,72 46,38" fill="#052e16"/>
+                            <line x1="90" y1="14" x2="90" y2="52" stroke="#22d3ee"/>
+                            <line x1="46" y1="38" x2="90" y2="52" stroke="#22d3ee"/>
+                            <line x1="134" y1="38" x2="90" y2="52" stroke="#22d3ee"/>
+                            <line x1="90" y1="52" x2="90" y2="90" stroke="#facc15"/>
+                        </svg>
+                    </div>
                     <div class="level-meta">
                         <h3>Godot Prototypes</h3>
-                        <p>Game Dev · Hack Club</p>
+                        <div class="level-stack">GODOT · GDSCRIPT · HACK CLUB</div>
+                        <p class="level-desc">2D/3D game prototypes focused on scene architecture, physics loops, collision systems, and automated UI HUD states built in Godot Engine.</p>
                     </div>
                 </article>
             </div>
         </section>
 
-        <section class="container reveal" id="quests">
-            <h2 class="sec-title"><span class="dot purple"></span> SIDE QUESTS</h2>
+        <section class="container reveal" id="tracks">
+            <h2 class="sec-title"><span class="dot purple"></span> TECH TRACKS</h2>
             <div class="quest-grid">
                 <div class="quest-card">
-                    <div class="quest-thumb q-1">FLIGHTGEAR</div>
-                    <h3>Aviation & FlightGear</h3>
+                    <div class="quest-thumb">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#34d399" stroke-width="2">
+                            <path d="M90 14 L98 44 L142 56 L142 64 L98 58 L95 78 L108 86 L108 90 L90 85 L72 90 L72 86 L85 78 L82 58 L38 64 L38 56 L82 44 Z" fill="#064e3b"/>
+                            <line x1="20" y1="24" x2="160" y2="24" stroke="#1e293b" stroke-dasharray="4 4"/>
+                            <line x1="20" y1="76" x2="160" y2="76" stroke="#1e293b" stroke-dasharray="4 4"/>
+                        </svg>
+                    </div>
+                    <div class="quest-info">
+                        <h3>FlightGear Simulation</h3>
+                        <p>Open-source flight dynamics, cockpit instrumentation, and IFR navigation practice.</p>
+                    </div>
                 </div>
                 <div class="quest-card">
-                    <div class="quest-thumb q-2">PHOTOGRAPHY</div>
-                    <h3>Plane Spotting & Night Edits</h3>
-                </div>
-                <div class="quest-card">
-                    <div class="quest-thumb q-3">ALWTO</div>
-                    <h3>Minecraft PvP (DuneSpear)</h3>
-                </div>
-                <div class="quest-card">
-                    <div class="quest-thumb q-4">BAMBU A1</div>
-                    <h3>3D Printing & Table Tennis</h3>
+                    <div class="quest-thumb">
+                        <svg viewBox="0 0 180 100" fill="none" stroke="#a78bfa" stroke-width="2">
+                            <rect x="42" y="18" width="96" height="68" rx="3" stroke="#475569"/>
+                            <line x1="42" y1="30" x2="138" y2="30" stroke="#34d399"/>
+                            <rect x="80" y="30" width="20" height="14" stroke="#facc15"/>
+                            <polygon points="84,44 96,44 90,54" fill="#f43f5e" stroke="none"/>
+                            <rect x="66" y="64" width="48" height="14" fill="#1e1b4b" stroke="#22d3ee"/>
+                        </svg>
+                    </div>
+                    <div class="quest-info">
+                        <h3>CAD & 3D Printing</h3>
+                        <p>Rapid prototyping custom mounts and PCB enclosures on a Bambu Lab A1.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -738,11 +862,11 @@
         <section class="container reveal">
             <h2 class="sec-title"><span class="dot red"></span> WEAPON UPGRADES</h2>
             <div class="skills-box">
-                <span>HTML</span>
-                <span>CSS</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
                 <span>JavaScript</span>
                 <span>KiCad 10</span>
-                <span>Godot</span>
+                <span>Godot Engine</span>
                 <span>Git</span>
                 <span>Bambu Lab A1</span>
                 <span>SPI / GC9A01</span>
@@ -757,7 +881,7 @@
             <div class="story-card">
                 <div class="story-year">2026 <span>— Now</span></div>
                 <h3>BOOKSHARE & KICAD 10</h3>
-                <p>Built BookShare for a local Zirakpur competition, designed multi-layer USB Hub PCBs in KiCad 10, and shipped interactive UIs like Aether Pro.</p>
+                <p>Built BookShare for a local Zirakpur competition, designed multi-layer USB Hub PCBs in KiCad 10, wired Waveshare round LCD assemblies, and shipped interactive UIs like Aether Pro.</p>
             </div>
         </section>
 
@@ -807,34 +931,57 @@
             bookshare: {
                 label: "FEATURED BUILD · AUG 2026",
                 title: "BOOKSHARE",
-                desc: "Community book-sharing web platform built for a local competition in Zirakpur so readers nearby can list and swap books easily.",
+                desc: "Community book-sharing web platform built for a local competition in Zirakpur so readers nearby can list, discover, and swap books through a fast, mobile-ready UI.",
                 tags: ["HTML", "CSS", "JS"],
-                kicker: "ZIRAKPUR",
-                preview: "LOCAL BOOK EXCHANGE"
+                kicker: "ZIRAKPUR · LOCAL EXCHANGE",
+                svg: `<svg viewBox="0 0 180 100" fill="none" stroke="#38bdf8" stroke-width="2">
+                        <rect x="28" y="20" width="44" height="60" rx="3" fill="#0f172a"/>
+                        <line x1="36" y1="34" x2="64" y2="34"/><line x1="36" y1="44" x2="60" y2="44"/>
+                        <rect x="108" y="20" width="44" height="60" rx="3" fill="#0f172a" stroke="#34d399"/>
+                        <line x1="116" y1="34" x2="144" y2="34" stroke="#34d399"/>
+                        <path d="M76 42 H104 M98 36 L104 42 L98 48" stroke="#facc15"/>
+                        <path d="M104 58 H76 M82 52 L76 58 L82 64" stroke="#34d399"/>
+                      </svg>`
             },
             aether: {
                 label: "INTERACTIVE UI · 2026",
                 title: "AETHER PRO",
-                desc: "Apple-style flagship smartphone landing page with a dark obsidian aesthetic, 3D-tilting hardware, 4-finish switcher, and 0.5x–5x camera simulator.",
-                tags: ["CSS 3D", "JS", "UI"],
-                kicker: "OBSIDIAN",
-                preview: "0.5x — 5x CAMERA DEMO"
+                desc: "Apple-style flagship smartphone landing page with dark obsidian aesthetic, 3D-tilting hardware, expandable Dynamic Island, 4-finish switcher, and 0.5x–5x camera simulator.",
+                tags: ["CSS 3D", "JS", "UI SYSTEM"],
+                kicker: "0.5x — 5x CAMERA DEMO",
+                svg: `<svg viewBox="0 0 180 100" fill="none" stroke="#e2e8f0" stroke-width="2">
+                        <rect x="66" y="10" width="48" height="80" rx="8" fill="#111827"/>
+                        <rect x="81" y="16" width="18" height="5" rx="2.5" fill="#000" stroke="#38bdf8" stroke-width="1"/>
+                        <circle cx="90" cy="52" r="16" stroke="#34d399" stroke-dasharray="4 3"/>
+                        <circle cx="90" cy="52" r="7" stroke="#e2e8f0"/>
+                      </svg>`
             },
             pcb: {
                 label: "HARDWARE · KICAD 10",
                 title: "USB HUB PCB",
-                desc: "Multi-layer schematic and PCB layout in KiCad 10 handling differential pair routing, power nets, and custom component footprints.",
+                desc: "Multi-layer schematic and PCB layout in KiCad 10 handling differential pair routing, power nets, impedance-matched trace widths, and custom component footprints.",
                 tags: ["KICAD 10", "PCB", "USB"],
-                kicker: "EDA LAYOUT",
-                preview: "DIFFERENTIAL PAIRS"
+                kicker: "DIFFERENTIAL PAIR ROUTING",
+                svg: `<svg viewBox="0 0 180 100" fill="none" stroke="#a78bfa" stroke-width="2">
+                        <rect x="24" y="18" width="132" height="64" rx="4" fill="#0f0a1f"/>
+                        <rect x="74" y="34" width="32" height="32" fill="#1e1b4b" stroke="#34d399"/>
+                        <path d="M24 38 H54 L64 46 H74" stroke="#facc15"/>
+                        <path d="M106 42 H130 L140 32 H156" stroke="#22d3ee"/>
+                        <path d="M106 58 H126 L136 70 H156" stroke="#f43f5e"/>
+                      </svg>`
             },
             timeline: {
                 label: "DATA & MOTION · 2026",
                 title: "TIMELINE 2026",
                 desc: "Vertical 1080×1920, 30 fps travel map animation plotting 2026 trips over 75 km round-trip from cleaned Google Maps Timeline GPS data.",
                 tags: ["GPS", "30 FPS", "MAPS"],
-                kicker: "1080×1920",
-                preview: "TRAVEL TIMELINE 2026"
+                kicker: "1080×1920 · +KM COUNTER",
+                svg: `<svg viewBox="0 0 180 100" fill="none" stroke="#f43f5e" stroke-width="2">
+                        <rect x="24" y="14" width="132" height="72" rx="3" fill="#0a0a0f" stroke="#334155"/>
+                        <path d="M36 70 Q68 24 100 54 T144 30" stroke="#22d3ee" stroke-width="2.5"/>
+                        <circle cx="36" cy="70" r="4" fill="#34d399" stroke="none"/>
+                        <circle cx="144" cy="30" r="4.5" fill="#fff" stroke="#f43f5e"/>
+                      </svg>`
             }
         };
 
@@ -843,27 +990,31 @@
         const nowTitle = document.getElementById("now-title");
         const nowDesc = document.getElementById("now-desc");
         const nowTags = document.getElementById("now-tags");
+        const nowSvg = document.getElementById("now-svg");
         const previewKicker = document.getElementById("preview-kicker");
-        const previewText = document.getElementById("preview-text");
+
+        function renderProject(key) {
+            const data = projects[key];
+            if (!data) return;
+            nowLabel.textContent = data.label;
+            nowTitle.textContent = data.title;
+            nowDesc.textContent = data.desc;
+            nowTags.innerHTML = data.tags.map(t => `<span>${t}</span>`).join("");
+            nowSvg.innerHTML = data.svg;
+            previewKicker.textContent = data.kicker;
+        }
+
+        renderProject("bookshare");
 
         tabs.forEach(tab => {
             tab.addEventListener("click", () => {
-                const data = projects[tab.dataset.project];
-                if (!data) return;
-
                 tabs.forEach(t => t.classList.remove("active"));
                 tab.classList.add("active");
-
-                nowLabel.textContent = data.label;
-                nowTitle.textContent = data.title;
-                nowDesc.textContent = data.desc;
-                nowTags.innerHTML = data.tags.map(t => `<span>${t}</span>`).join("");
-                previewKicker.textContent = data.kicker;
-                previewText.textContent = data.preview;
+                renderProject(tab.dataset.project);
             });
         });
 
-        const phrase = "12-year-old builder from Zirakpur. Web apps, KiCad 10 PCBs, Godot games, and 3D prints.";
+        const phrase = "12-year-old builder from Zirakpur. Web apps, KiCad 10 PCBs, Godot, and 3D prints.";
         const typedEl = document.getElementById("typed-text");
         let idx = 0;
 
